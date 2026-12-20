@@ -10,8 +10,9 @@ SRCS     := $(wildcard src/*.cpp)
 
 all: aesdumpster
 
+# Static linking so the binary runs standalone (the tool uses no NSS).
 aesdumpster: $(SRCS)
-	$(CXX) $(CXXFLAGS) $(SRCS) -o $@
+	$(CXX) $(CXXFLAGS) $(SRCS) -static -o $@
 
 debug: CXXFLAGS += -g -D_DEBUG
 debug: clean
