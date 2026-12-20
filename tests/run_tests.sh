@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# AESDumpster end-to-end tests (Linux build + mingw/wine Windows build).
+# AESDumpster end-to-end tests (Linux build; the mingw Windows build is
+# cross-compiled always and executed under wine when available).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -41,9 +42,15 @@ echo "$out" | grep -q "Usage:" || fail "no-args test: usage not printed"
 echo "PASS: no-args"
 
 # 5. Windows binary under wine finds the same key (Z: maps to / in wine).
-out=$(wine aesdumpster.exe "Z:$FIXTURE" </dev/null 2>/dev/null)
-echo "$out" | grep -q "0x$KEY" || fail "wine test: key not found"
-echo "PASS: windows-under-wine"
+# The Windows build is best effort: skipped when wine is absent or when
+# AESDUMPSTER_SKIP_WINE=1 (set by CI, which installs no wine).
+if [ "${AESDUMPSTER_SKIP_WINE:-0}" = 1 ] || ! command -v wine >/dev/null 2>&1; then
+  echo "SKIP: windows-under-wine (no wine)"
+else
+  out=$(wine aesdumpster.exe "Z:$FIXTURE" </dev/null 2>/dev/null)
+  echo "$out" | grep -q "0x$KEY" || fail "wine test: key not found"
+  echo "PASS: windows-under-wine"
+fi
 
 # 6. --help prints usage.
 out=$(./aesdumpster --help </dev/null)
