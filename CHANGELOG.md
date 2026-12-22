@@ -5,6 +5,11 @@ All notable changes to AESDumpster are documented here. The format follows
 
 ## [Unreleased]
 
+## [v1.4.0] - 2026-12-22
+
+First release of the cross-platform fork: AESDumpster now builds and runs
+on Linux, and file problems are reported instead of failing silently.
+
 ### Added
 
 - Linux support: a static `aesdumpster` binary that scans Windows PE
@@ -34,4 +39,5 @@ All notable changes to AESDumpster are documented here. The format follows
 - The pattern scanner no longer reads one byte past its pattern string
   after a match.
 
-[Unreleased]: https://github.com/nradchenko/AESDumpster/compare/1.3...HEAD
+[Unreleased]: https://github.com/nradchenko/AESDumpster/compare/v1.4.0...HEAD
+[v1.4.0]: https://github.com/nradchenko/AESDumpster/releases/tag/v1.4.0
